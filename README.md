@@ -1,4 +1,4 @@
-📥 [Download Cleaned Master Workbook (.xlsx)](./MASTER%20SHEET.xlsx)
+📥 [Download Cleaned Master Workbook (.xlsx)](https://github.com/aryavinayak/Cyclistic-Bike-Share-Analysis/raw/main/CYCLISTIC%20BIKE%20SHAREMASTER%20SHEET.xlsx)
 # Cyclistic-Bike-Share-Analysis
 Google Data Analytics Capstone Case Study analyzing 12 months of Divvy bike-share data.
 # 🚴 Cyclistic Bike-Share Case Study: How Does a Bike-Share Navigate Speedy Success?
