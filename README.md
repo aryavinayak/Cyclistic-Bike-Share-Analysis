@@ -1,3 +1,4 @@
+📥 **[Download Cleaned Master Workbook (.xlsx)](./MASTER SHEET.xlsx)**
 # Cyclistic-Bike-Share-Analysis
 Google Data Analytics Capstone Case Study analyzing 12 months of Divvy bike-share data.
 # 🚴 Cyclistic Bike-Share Case Study: How Does a Bike-Share Navigate Speedy Success?
@@ -13,7 +14,45 @@ Cyclistic’s finance analysts have concluded that converting casual riders into
 
 By uncovering these usage patterns, the marketing team can design targeted strategies to convert casual riders into loyal annual members.
 
+------
+
+## 📁 1. Raw Data Overview & Storage
+
+* **Data Origin:** Official Public Divvy Trip Data (Cyclistic Dataset) covering 12 consecutive months.
+* **Format:** Compressed `.zip` archives containing raw `.csv` files.
+* **Volume:** Up to ~679,000+ rows per month during peak summer months.
+* **Schema:** `ride_id` (STRING), `rideable_type` (STRING), `started_at` (TIMESTAMP), `ended_at` (TIMESTAMP), `start_station_name`, `start_station_id`, `end_station_name`, `end_station_id`, `start_lat`, `start_lng`, `end_lat`, `end_lng`, `member_casual` (STRING).
+* **Storage Note:** Raw datasets were processed directly via Google Cloud BigQuery and Connected Sheets due to Excel/Sheets local row constraints.
+
+---. **BigQuery Connection:** Ingested full 12-month dataset into Cloud BigQuery for high-volume handling.
+2. **Controlled Extraction:** Handled Connected Sheets extraction limits by configuring custom 250,000-row representative samples for peak summer months (July/August).
+3. **Locale & Data Parsing Fixes:**
+   * Resolved US date format (`MM/DD/YYYY`) vs system locale conflicts by switching Spreadsheet Settings to **United States**.
+   * Standardized raw numeric timestamp serials (`45694.64`) and text strings into uniform `Date time` formats.
+   * Fixed `00:00:00` display errors on `COUNTA of ride_id` by re-formatting text masks to standard Integers.
+4. **Calculated Columns:**
+   * **Ride Duration:** Introduced `=(ended_at - started_at) * 1440` for total trip minutes.
+   * **Date Dimensions:** Extracted weekday name (`=TEXT(C2, "dddd")`) and numeric index (`=WEEKDAY(C2)`).
+   * **Haversine Trip Distance:** Implemented trigonometric spherical earth distance in kilometers while wrapping null end-coordinates in `IF` logic to prevent 8,600+ km Atlantic Ocean anomalies.
+5. **Pivot Architecture & Master Consolidation:**
+   * Generated monthly pivot breakdowns grouped by `rideable_type`, `day_of_week`, and `member_casual`.
+   * Created a dual-sheet **Master Executive Dashboard**:
+     * **Sheet 1 (Granular Daily Master):** Complete daily breakdowns without double-counted subtotal rows.
+     * **Sheet 2 (Summary Totals Dashboard):** Clean month-by-month high-level metrics for chart building.
+
 ---
+
+## 🎓 3. Key Technical Skills & Learnings
+
+* **BigQuery & Connected Sheets Management:** Learned how enterprise cloud warehouses handle millions of rows and how row-limit capping affects browser performance.
+* **Advanced Data Cleaning & Type Casting:** Mastered converting mixed plain-text string timestamps and raw Unix serial numbers into true datetime objects.
+* **Geospatial Math (Haversine Formula):** Applied spherical trigonometry formulas to derive real-world physical distances from latitude/longitude coordinates.
+* **Data Pipeline Optimization & Error Handling:** Handled missing spatial data (`NULL` lat/lng), prevented `0,0` coordinate skewing, and eliminated double-counting errors by removing subtotal rows.
+* **Dashboard Architecture & UX:** Built executive-ready dashboards with clear visual hierarchy, merged vertical anchors, and chart-optimized summary layouts.
+
+---
+
+## 📝 2. Chronological Step-by-Step Workflow
 
 ## 🧭 The 6 Phases of Data Analysis
 
